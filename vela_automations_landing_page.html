@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vela Automations</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --void:#050508;
+    --void2:#0a0a12;
+    --void3:#0f0f1a;
+    --violet:#7c3aed;
+    --violet2:#a855f7;
+    --blue:#2563eb;
+    --blue2:#60a5fa;
+    --glass:rgba(255,255,255,0.04);
+    --glass-border:rgba(255,255,255,0.08);
+    --glass-hover:rgba(255,255,255,0.07);
+    --text:#f1f0ff;
+    --muted:#8b87a8;
+    --muted2:#6b6888;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--void);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+  h1,h2,h3,h4,.brand{font-family:'Syne',sans-serif}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,8,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+  .brand{font-size:1.25rem;font-weight:700;letter-spacing:0.05em;background:linear-gradient(135deg,#a855f7,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;border:none;padding:0.6rem 1.4rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.875rem;cursor:pointer;transition:opacity 0.2s}
+  .nav-cta:hover{opacity:0.85}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,0.18) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none}
+  .hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.14) 0%,transparent 70%);bottom:10%;right:10%;pointer-events:none}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--glass);border:1px solid var(--glass-border);padding:0.4rem 1rem;border-radius:100px;font-size:0.75rem;color:var(--violet2);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2rem}
+  .hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--violet2);display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .hero h1{font-size:clamp(2.5rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-0.02em;max-width:900px;margin-bottom:1.5rem}
+  .hero h1 .gradient{background:linear-gradient(135deg,#a855f7 0%,#60a5fa 60%,#a855f7 100%);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+  @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+  .hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:640px;line-height:1.75;margin-bottom:3rem;font-weight:300}
+  .hero-cta{display:inline-flex;align-items:center;gap:0.6rem;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;border:none;padding:1rem 2.2rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.02em}
+  .hero-cta:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(124,58,237,0.4)}
+  .hero-cta svg{width:18px;height:18px}
+  .hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--glass-border)}
+  .stat-item{text-align:center}
+  .stat-num{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;background:linear-gradient(135deg,#a855f7,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat-label{font-size:0.75rem;color:var(--muted);margin-top:0.25rem;letter-spacing:0.05em;text-transform:uppercase}
+
+  /* SECTIONS */
+  section{padding:6rem 2rem}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section-tag{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--violet2);margin-bottom:1rem;font-weight:500}
+  .section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem;letter-spacing:-0.01em}
+  .section-sub{color:var(--muted);font-size:1rem;max-width:540px;line-height:1.7;font-weight:300}
+
+  /* CALCULATOR */
+  .calc-section{background:var(--void2)}
+  .calc-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .calc-left h3{font-size:1.4rem;font-weight:700;margin-bottom:0.5rem}
+  .calc-left p{color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:2rem}
+  .slider-group{margin-bottom:2rem}
+  .slider-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}
+  .slider-label span{font-size:0.8rem;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase}
+  .slider-val{font-family:'Syne',sans-serif;font-weight:600;color:var(--violet2);font-size:0.9rem}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:rgba(255,255,255,0.1);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));cursor:pointer;border:2px solid var(--void)}
+  .calc-right{text-align:center;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:16px;padding:2.5rem}
+  .calc-label{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+  .calc-number{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;background:linear-gradient(135deg,#a855f7,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:0.5rem}
+  .calc-sublabel{font-size:0.8rem;color:var(--muted);line-height:1.5}
+
+  /* PLANS */
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .plan-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:2.5rem;position:relative;transition:border-color 0.3s,transform 0.3s}
+  .plan-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-4px)}
+  .plan-card.featured{border-color:rgba(124,58,237,0.5);background:rgba(124,58,237,0.07)}
+  .plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 1rem;border-radius:100px;font-family:'Syne',sans-serif;white-space:nowrap}
+  .plan-tier{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--violet2);margin-bottom:0.75rem}
+  .plan-name{font-size:1.4rem;font-weight:700;margin-bottom:0.5rem}
+  .plan-focus{font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+  .plan-price{margin-bottom:1.5rem}
+  .plan-setup{font-size:0.8rem;color:var(--muted);margin-bottom:0.25rem}
+  .plan-monthly{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--text)}
+  .plan-monthly span{font-size:0.9rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400}
+  .plan-divider{height:1px;background:var(--glass-border);margin:1.5rem 0}
+  .plan-features{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+  .plan-features li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.875rem;color:var(--muted);line-height:1.4}
+  .plan-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--violet2);flex-shrink:0;margin-top:0.4rem}
+  .plan-btn{width:100%;margin-top:2rem;background:transparent;border:1px solid var(--glass-border);color:var(--text);padding:0.85rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:600;font-size:0.875rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.03em}
+  .plan-btn:hover{background:var(--glass-hover);border-color:rgba(124,58,237,0.4)}
+  .plan-card.featured .plan-btn{background:linear-gradient(135deg,var(--violet),var(--blue));border-color:transparent}
+
+  /* USE CASES */
+  .usecases-section{background:var(--void2)}
+  .usecases-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3rem}
+  .usecase-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem 1.25rem;text-align:center;transition:border-color 0.3s,transform 0.3s;cursor:default}
+  .usecase-card:hover{border-color:rgba(124,58,237,0.35);transform:translateY(-3px)}
+  .usecase-icon{font-size:1.75rem;margin-bottom:1rem;display:block}
+  .usecase-name{font-family:'Syne',sans-serif;font-size:0.875rem;font-weight:600;margin-bottom:0.4rem}
+  .usecase-desc{font-size:0.75rem;color:var(--muted);line-height:1.5}
+  .usecases-quote{text-align:center;max-width:680px;margin:3rem auto 0;padding:2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;font-size:0.95rem;color:var(--muted);line-height:1.7;font-style:italic}
+
+  /* TECH */
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .tech-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:2rem}
+  .tech-icon{width:44px;height:44px;border-radius:10px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+  .tech-icon svg{width:22px;height:22px;stroke:var(--violet2);fill:none;stroke-width:1.5}
+  .tech-card h3{font-size:1rem;font-weight:600;margin-bottom:0.5rem}
+  .tech-card p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+  .crm-badges{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+  .crm-badge{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.7rem;border-radius:100px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.25);color:var(--blue2)}
+
+  /* FOOTER */
+  footer{background:var(--void3);border-top:1px solid var(--glass-border);padding:5rem 2rem 3rem}
+  .footer-inner{max-width:1100px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem}
+  .footer-brand .brand{font-size:1.5rem;margin-bottom:0.75rem;display:block}
+  .footer-tagline{font-size:0.8rem;color:var(--muted);line-height:1.6;max-width:280px}
+  .footer-hq{margin-top:1.5rem;font-size:0.75rem;color:var(--muted2);letter-spacing:0.08em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem}
+  .hq-dot{width:6px;height:6px;border-radius:50%;background:var(--violet2)}
+  .footer-form h3{font-size:1.1rem;font-weight:700;margin-bottom:0.4rem}
+  .footer-form p{font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem}
+  .form-group{margin-bottom:1rem}
+  .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:0.85rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.875rem;outline:none;transition:border-color 0.2s;resize:none}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(124,58,237,0.5)}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted2)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-submit{width:100%;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;border:none;padding:1rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;letter-spacing:0.03em;transition:opacity 0.2s}
+  .form-submit:hover{opacity:0.85}
+  .footer-bottom{border-top:1px solid var(--glass-border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center}
+  .footer-copy{font-size:0.75rem;color:var(--muted2)}
+  .footer-links{display:flex;gap:1.5rem}
+  .footer-links a{font-size:0.75rem;color:var(--muted2);text-decoration:none}
+
+  @media(max-width:900px){
+    .plans-grid{grid-template-columns:1fr}
+    .usecases-grid{grid-template-columns:repeat(2,1fr)}
+    .tech-grid{grid-template-columns:1fr}
+    .calc-card{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr}
+    .hero-stats{gap:1.5rem}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .usecases-grid{grid-template-columns:1fr 1fr}
+    .form-row{grid-template-columns:1fr}
+    .hero-stats{flex-direction:column;gap:1.25rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">VELA</span>
+  <ul class="nav-links">
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#tech">Technology</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Deploy Your AI Agent</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge"><span></span>AI-Powered Front Office</div>
+  <h1>The End of the<br><span class="gradient">Unanswered Call.</span></h1>
+  <p class="hero-sub">Vela Automations deploys autonomous AI agents that handle your front office 24/7. From instant lead capture to complex voice scheduling, we build the infrastructure that scales your revenue without increasing your headcount.</p>
+  <button class="hero-cta">
+    Deploy Your AI Agent
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Always On</div></div>
+    <div class="stat-item"><div class="stat-num">&lt;1s</div><div class="stat-label">Response Time</div></div>
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">CRM Integrations</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Lead Coverage</div></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-section" id="calculator">
+  <div class="section-inner">
+    <div style="margin-bottom:2.5rem">
+      <div class="section-tag">Opportunity Cost Tool</div>
+      <h2 class="section-title">What's Your Revenue Leak?</h2>
+      <p class="section-sub">Every missed inquiry is a missed contract. See exactly how much you're losing by not deploying automation.</p>
+    </div>
+    <div class="calc-card">
+      <div class="calc-left">
+        <h3>Configure Your Numbers</h3>
+        <p>Adjust the sliders to reflect your business. The revenue leak updates instantly.</p>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Avg. Customer Lifetime Value</span>
+            <span class="slider-val" id="clv-val">$5,000</span>
+          </div>
+          <input type="range" min="500" max="50000" step="500" value="5000" id="clv-slider"/>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Missed Leads Per Month</span>
+            <span class="slider-val" id="leads-val">12</span>
+          </div>
+          <input type="range" min="1" max="100" step="1" value="12" id="leads-slider"/>
+        </div>
+      </div>
+      <div class="calc-right">
+        <div class="calc-label">Annual Revenue Leak</div>
+        <div class="calc-number" id="revenue-leak">$720,000</div>
+        <div class="calc-sublabel">Lost annually from missed inquiries.<br>Vela agents capture every single one.</div>
+        <button class="hero-cta" style="margin-top:1.75rem;font-size:0.875rem;padding:0.85rem 1.75rem">Fix the Leak →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-inner">
+    <div class="section-tag">Tiered Infrastructure</div>
+    <h2 class="section-title">The Vela Plans</h2>
+    <p class="section-sub">Three tiers of autonomous infrastructure. Start lean, scale to a fully staffed virtual office — all without a single hire.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-tier">Tier 1</div>
+        <div class="plan-name">The Safety Net</div>
+        <div class="plan-focus">Instant SMS Lead Capture & Omnichannel Inbox</div>
+        <div class="plan-price">
+          <div class="plan-setup">$500 one-time setup</div>
+          <div class="plan-monthly">$300<span>/mo</span></div>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Instant SMS response to all inbound leads</li>
+          <li>Omnichannel inbox consolidation</li>
+          <li>Automated follow-up sequences</li>
+          <li>Lead tagging & basic CRM sync</li>
+          <li>Business hours + after-hours coverage</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-tier">Tier 2</div>
+        <div class="plan-name">The Dispatcher</div>
+        <div class="plan-focus">Intelligent Lead Qualification & Multi-Calendar Booking Agents</div>
+        <div class="plan-price">
+          <div class="plan-setup">$1,000 one-time setup</div>
+          <div class="plan-monthly">$500<span>/mo</span></div>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Everything in The Safety Net</li>
+          <li>AI-driven lead qualification scoring</li>
+          <li>Multi-calendar intelligent booking</li>
+          <li>Custom qualification workflows</li>
+          <li>Pipeline reporting dashboard</li>
+          <li>Priority integration support</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-tier">Tier 3</div>
+        <div class="plan-name">The Virtual Office</div>
+        <div class="plan-focus">24/7 Autonomous AI Voice Receptionist + Strategic Workflow Logic</div>
+        <div class="plan-price">
+          <div class="plan-setup">$1,500 one-time setup</div>
+          <div class="plan-monthly">$1,000<span>/mo</span></div>
+        </div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Everything in The Dispatcher</li>
+          <li>24/7 AI voice receptionist</li>
+          <li>Sub-second latency call handling</li>
+          <li>Multilingual voice support</li>
+          <li>Custom business logic & routing</li>
+          <li>Dedicated success manager</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="usecases-section">
+  <div class="section-inner">
+    <div class="section-tag">Industry Agnostic</div>
+    <h2 class="section-title">Built for Every Vertical</h2>
+    <p class="section-sub">Our agents are trained on your specific business logic — not generic scripts.</p>
+    <div class="usecases-grid">
+      <div class="usecase-card"><span class="usecase-icon">🏠</span><div class="usecase-name">Home Services</div><div class="usecase-desc">Dispatch, quote, and schedule emergency repairs around the clock</div></div>
+      <div class="usecase-card"><span class="usecase-icon">⚕️</span><div class="usecase-name">Healthcare</div><div class="usecase-desc">HIPAA-conscious intake, scheduling, and patient follow-up automation</div></div>
+      <div class="usecase-card"><span class="usecase-icon">⚖️</span><div class="usecase-name">Legal</div><div class="usecase-desc">High-ticket inquiry capture and instant conflict-check triage</div></div>
+      <div class="usecase-card"><span class="usecase-icon">🏡</span><div class="usecase-name">Real Estate</div><div class="usecase-desc">Instant buyer/seller response and showing coordination agents</div></div>
+      <div class="usecase-card"><span class="usecase-icon">💻</span><div class="usecase-name">SaaS</div><div class="usecase-desc">Trial activation, onboarding nudges, and churn prevention flows</div></div>
+    </div>
+    <div class="usecases-quote">"Whether it's a high-ticket legal inquiry or an emergency repair call at 2am, our agents are trained on your specific business logic — and they never sleep, never miss a beat."</div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section id="tech">
+  <div class="section-inner">
+    <div class="section-tag">The Technology</div>
+    <h2 class="section-title">Enterprise-Grade Infrastructure</h2>
+    <p class="section-sub">Built on the same AI stack powering the world's most sophisticated organizations.</p>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>Sub-Second Latency Voice</h3>
+        <p>Our voice agents respond in under 1 second — indistinguishable from a live receptionist. No awkward pauses, no dropped context.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 8l6 6 6-6"/><circle cx="12" cy="16" r="1" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </div>
+        <h3>Multilingual Support</h3>
+        <p>Serve every client in their preferred language. Our agents handle English, Spanish, French, Mandarin, and 40+ additional languages natively.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Seamless CRM Integration</h3>
+        <p>Native two-way sync with your existing stack. Zero manual data entry — every interaction logged automatically.</p>
+        <div class="crm-badges">
+          <span class="crm-badge">Salesforce</span>
+          <span class="crm-badge">HubSpot</span>
+          <span class="crm-badge">GHL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand">VELA AUTOMATIONS</span>
+        <p class="footer-tagline">Deploying autonomous AI infrastructure for businesses that refuse to leave revenue on the table.</p>
+        <div class="footer-hq"><span class="hq-dot"></span>Headquartered in the USA. Deploying Intelligence Worldwide.</div>
+      </div>
+      <div class="footer-form">
+        <h3>Enterprise Consultation</h3>
+        <p>Tell us about your business and we'll architect the right solution.</p>
+        <div class="form-row">
+          <div class="form-group"><input type="text" placeholder="Full Name"/></div>
+          <div class="form-group"><input type="text" placeholder="Company"/></div>
+        </div>
+        <div class="form-group"><input type="email" placeholder="Email Address"/></div>
+        <div class="form-group">
+          <select style="background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:0.85rem 1rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.875rem;width:100%;outline:none">
+            <option value="">Industry</option>
+            <option>Home Services</option>
+            <option>Healthcare</option>
+            <option>Legal</option>
+            <option>Real Estate</option>
+            <option>SaaS</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea rows="3" placeholder="Tell us about your current pain points..."></textarea></div>
+        <button class="form-submit">Request Enterprise Consultation →</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Vela Automations. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const clvSlider = document.getElementById('clv-slider');
+  const leadsSlider = document.getElementById('leads-slider');
+  const clvVal = document.getElementById('clv-val');
+  const leadsVal = document.getElementById('leads-val');
+  const leakEl = document.getElementById('revenue-leak');
+
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+
+  function update(){
+    const clv = parseInt(clvSlider.value);
+    const leads = parseInt(leadsSlider.value);
+    clvVal.textContent = fmt(clv);
+    leadsVal.textContent = leads;
+    const leak = clv * leads * 12;
+    leakEl.textContent = fmt(leak);
+  }
+
+  clvSlider.addEventListener('input', update);
+  leadsSlider.addEventListener('input', update);
+  update();
+</script>
+</body>
+</html>
